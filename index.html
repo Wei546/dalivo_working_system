@@ -1,0 +1,125 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cleaning Management — Today’s Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" aria-label="Cleaning Management System">
+    <!-- Top: Date Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__title">環教館電子表單</div>
+          <div class="brand__subtitle">清潔與交辦事項整合系統</div>
+        </div>
+      </div>
+
+      <div class="datebox" role="status" aria-live="polite">
+        <div class="datebox__date" id="todayDate">—</div>
+        <div class="datebox__meta" id="sessionMeta">—</div>
+      </div>
+    </header>
+
+    <!-- Cards (fixed order) -->
+    <section class="cards" aria-label="Task Sections">
+
+      <!-- Section : 本日打掃項目-->
+      <article class="card" id="cardDailyRoutine">
+        <div class="card__head">
+          <h2 class="card__title">本日清潔項目</h2>
+        </div>
+        <div class="card__body">
+          <ul class="checklist" id="dailyRoutineList" aria-label="Daily routine checklist">
+            <!-- populated by JS -->
+          </ul>
+        </div>
+      </article>
+      <!-- Section 館長交辦事項 -->
+      <article class="card" id="cardManagerTasks">
+        <div class="card__head">
+          <h2 class="card__title">館長交辦事項</h2>
+        </div>
+        <div class="card__body">
+          <ul class="checklist" id="managerTasksList" aria-label="Manager tasks checklist">
+            <!-- populated by JS -->
+          </ul>
+        </div>
+      </article>
+
+      <!-- Section : Scheduled Cleaning (conditional) -->
+      <article class="card is-hidden" id="cardScheduled">
+        <div class="card__head">
+          <h2 class="card__title">Today’s Scheduled Cleaning</h2>
+        </div>
+        <div class="card__body">
+          <ul class="checklist" id="scheduledList" aria-label="Scheduled cleaning checklist">
+            <!-- populated by JS -->
+          </ul>
+        </div>
+      </article>
+
+      <!-- Section : Special Tasks (conditional) -->
+      <article class="card is-hidden" id="cardSpecial">
+        <div class="card__head">
+          <h2 class="card__title">Special Tasks Today</h2>
+        </div>
+        <div class="card__body">
+          <ul class="checklist" id="specialList" aria-label="Special tasks checklist">
+            <!-- populated by JS -->
+          </ul>
+        </div>
+      </article>
+
+      <!-- Section :  -->
+      <article class="card card--confirm" id="cardConfirm">
+        <div class="card__head">
+          <h2 class="card__title">清潔者確認</h2>
+        </div>
+        <div class="card__body">
+          <div class="confirm-grid">
+            <!-- radio group 美觀、radio button方便點選誰清掃 -->
+             <input type="radio" name="cleaner" id="cleaner1" value="U001">
+             <label for="cleaner1">柏霖</label>
+             <input type="radio" name="cleaner" id="cleaner2" value="U002">
+             <label for="cleaner2">冠維</label>
+             <input type="radio" name="cleaner" id="cleaner3" value="U003">
+             <label for="cleaner3">家偉</label>
+             <input type="radio" name="cleaner" id="cleaner4" value="U004">
+             <label for="cleaner4">永傑</label>
+             <!-- 清掃完成確認按鈕 -->
+             <button class="btn" id="btnStaffConfirm">清掃完成確認</button>
+              
+
+
+            <div class="audit" id="auditLog" aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 清潔事項須知欄位 -->
+      <article class="card card--info" id="cardInfo">
+        <button class="card__head card__head--toggle" id="infoToggle" type="button" aria-expanded="false" aria-controls="infoBody">
+          <h2 class="card__title">清潔事項須知</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="card__body is-collapsed" id="infoBody">
+          <ul class="bullets" id="remindersList" aria-label="Reminders">
+            <!-- populated by JS -->
+          </ul>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
